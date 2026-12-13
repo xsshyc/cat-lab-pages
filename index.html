@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>猫格研究所 · 你是哪一只猫</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ===== 访问码门禁 ===== -->
+<section class="access-gate" id="accessGate">
+  <div class="access-card">
+    <div class="lock-mark">🔐</div>
+    <div class="access-eyebrow">CAT LAB · PRIVATE ARCHIVE</div>
+    <h1>访问验证</h1>
+    <p class="gate-desc">这是一份有权限的猫格档案测试，请输入四位访问码解锁。</p>
+    <input class="access-input" id="accessInput" type="tel" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" aria-label="四位访问码">
+    <button class="access-btn" id="unlockBtn" type="button">立即解锁</button>
+    <p class="access-error" id="accessError" aria-live="polite">访问码错误，请重新输入</p>
+  </div>
+</section>
+
+<header class="app-locked" id="appHeader">
+  <div class="nav">
+    <div class="logo"><span class="paw">🐾</span><span>猫格研究所</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#/quiz" data-go="quiz">开始测试</a>
+      <a href="#/gallery" data-go="gallery">品种图鉴</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap app-locked" id="appShell">
+
+  <!-- ===== 视图：首页 ===== -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="eyebrow">Cat Personality Test</div>
+        <h1 class="hero-title">你是<br><em>哪一只猫？</em></h1>
+        <p class="hero-sub">20 道题，从社交电量、情绪内核到亲密方式，测出你身上最像的那一种猫——以及为什么你会这样。</p>
+        <div class="hero-actions">
+          <button class="btn accent" id="startBtn"><span>开始测试</span><span>→</span></button>
+          <span class="hero-note">约 <b>3 分钟</b> · <b>8 种</b>猫格</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob"></div>
+        <img id="heroImg" src="assets/ragdoll.jpg" alt="布偶猫插画">
+        <div class="chip chip-a"><i>✨</i><span>温柔系猫格</span></div>
+        <div class="chip chip-b"><i>🐾</i><span>8 种猫格 · 8 种灵魂</span></div>
+      </div>
+    </div>
+
+    <div class="sec-head" id="gallery">
+      <div>
+        <h2 class="serif">品种图鉴 · 每种猫都有自己的性格</h2>
+        <p>先认识一下这 8 位选手，测完再对照你抽到了谁。</p>
+      </div>
+    </div>
+    <div class="grid" id="catGrid"></div>
+
+    <footer>测试结果仅供娱乐 · 但猫是真的懂你</footer>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="view" id="view-quiz">
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <span>问题 <b id="qIdx">1</b> / <span id="qTotal">12</span></span>
+        <span id="qHint">凭第一直觉回答</span>
+      </div>
+      <div class="bar"><i id="qBar"></i></div>
+
+      <div class="q-card">
+        <div class="q-num" id="qNum">QUESTION 01</div>
+        <h2 class="q-title" id="qTitle">题目加载中…</h2>
+        <div class="opts" id="qOpts"></div>
+      </div>
+
+      <div class="quiz-foot">
+        <button class="link-btn" id="backBtn">← 上一题</button>
+        <button class="link-btn" id="quitBtn">退出测试</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="view" id="view-result">
+    <div class="result-wrap">
+      <div class="result-hero">
+        <div class="result-label">YOUR CAT PERSONALITY</div>
+        <div class="result-pic"><img id="rImg" src="" alt=""></div>
+        <div class="result-name" id="rName">布偶猫</div>
+        <div class="result-en" id="rEn">RAGDOLL</div>
+        <div class="result-score">匹配度 <b id="rScore">94</b>%</div>
+        <div class="result-tag" id="rTag"></div>
+      </div>
+
+      <div class="panel">
+        <h3>性格解读</h3>
+        <p id="rDesc"></p>
+        <div class="dim3">
+          <div class="dim-box"><span class="t">在恋爱里</span><span class="d" id="rLove"></span></div>
+          <div class="dim-box"><span class="t">朋友眼里</span><span class="d" id="rFriend"></span></div>
+          <div class="dim-box"><span class="t">工作状态</span><span class="d" id="rWork"></span></div>
+        </div>
+        <div class="secret"><i>🤫</i><span id="rSecret"></span></div>
+      </div>
+
+      <div class="panel">
+        <h3>你的猫格成分</h3>
+        <div class="bars" id="rBars"></div>
+      </div>
+
+      <div class="panel">
+        <h3>猫际关系</h3>
+        <div class="pair" id="rPair"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn" id="againBtn">再测一次</button>
+        <button class="btn ghost" id="allBtn">看看其他猫格</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
